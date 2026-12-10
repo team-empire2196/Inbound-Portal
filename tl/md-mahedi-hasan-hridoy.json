@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "tlId": "md-mahedi-hasan-hridoy",
+  "tlName": "Md Mahedi Hasan Hridoy",
+  "lineManager": "Rakib Islam",
+  "process": "Mass",
+  "month": "2026-11",
+  "sourceType": "pdf-bootstrap",
+  "tlKpi": {
+    "Self Attendance %": {
+      "raw": "100%"
+    },
+    "Active Agent % (A+ to C)": {
+      "raw": "0.0%",
+      "score": "0.00"
+    },
+    "Attrition %": {
+      "raw": "",
+      "score": "0.20"
+    },
+    "Monthly Answered Call %": {
+      "raw": "99.39%",
+      "score": "0.20"
+    },
+    "AWT": {
+      "raw": "1.61",
+      "score": "0.20"
+    },
+    "FCR %": {
+      "raw": "90.51%",
+      "score": "0.00"
+    },
+    "CSAT %": {
+      "raw": "89.79%",
+      "score": "0.40"
+    },
+    "Shrinkage %": {
+      "raw": "28.24%",
+      "score": "0.20"
+    },
+    "AHT": {
+      "raw": "198.33",
+      "score": "0.00"
+    },
+    "Adherence %": {
+      "raw": "93.89%",
+      "score": "0.00"
+    },
+    "DKB": {
+      "raw": "",
+      "score": "0.00"
+    },
+    "CE": {
+      "raw": "",
+      "score": "0.0"
+    },
+    "Quiz %": {
+      "raw": "90%",
+      "score": "0.12"
+    },
+    "Product Report %": {
+      "raw": "0%",
+      "score": "0.00"
+    },
+    "Valid Complaints": {
+      "raw": "0",
+      "score": "0.00"
+    }
+  },
+  "totalScore": 1.2,
+  "finalScore": 1.32,
+  "finalPct": 33.0,
+  "rank": 14,
+  "category": "D",
+  "agentCount": 0,
+  "agents": []
+}

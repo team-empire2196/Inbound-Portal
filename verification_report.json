@@ -1,0 +1,30 @@
+{
+  "source": "KPI Report _Nov'26_GP Inbound.pdf",
+  "month": "2026-11",
+  "tlCount": 15,
+  "agentCount": 206,
+  "tlNames": [
+    "Soyed Jannat",
+    "Shakibur Rahman Robin",
+    "Md Mahedi Hassan Akas",
+    "Md Mahedi Hasan Hridoy",
+    "Md Farhan",
+    "Md Asif Ahamad",
+    "Md. Hasibul Hosain",
+    "Nasrin Akter",
+    "Md Ariful Islam Niloy",
+    "Sattazit Gosh",
+    "Fahad Hridoy",
+    "Nusrat Jahan Tamanna",
+    "Shajjadul Rhythm",
+    "Mohammad Imam Hossain",
+    "Sanjida Islam Tinny"
+  ],
+  "lineManagers": [
+    "Mujib Islam",
+    "Rakib Islam"
+  ],
+  "mappedAgents": 0,
+  "unmappedAgents": 206,
+  "note": "Bootstrap from PDF summary only. Full build requires Excel."
+}

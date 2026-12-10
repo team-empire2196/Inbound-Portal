@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "tlId": "sanjida-islam-tinny",
+  "tlName": "Sanjida Islam Tinny",
+  "lineManager": "Mujib Islam",
+  "process": "Mass",
+  "month": "2026-11",
+  "sourceType": "pdf-bootstrap",
+  "tlKpi": {
+    "Self Attendance %": {
+      "raw": "100%"
+    },
+    "Active Agent % (A+ to C)": {
+      "raw": "100.0%",
+      "score": "2.00"
+    },
+    "Attrition %": {
+      "raw": "",
+      "score": "0.20"
+    },
+    "Monthly Answered Call %": {
+      "raw": "99.39%",
+      "score": "0.20"
+    },
+    "AWT": {
+      "raw": "1.61",
+      "score": "0.20"
+    },
+    "FCR %": {
+      "raw": "90.37%",
+      "score": "0.00"
+    },
+    "CSAT %": {
+      "raw": "91.63%",
+      "score": "0.60"
+    },
+    "Shrinkage %": {
+      "raw": "30.34%",
+      "score": "0.15"
+    },
+    "AHT": {
+      "raw": "231.97",
+      "score": "0.00"
+    },
+    "Adherence %": {
+      "raw": "90.84%",
+      "score": "0.00"
+    },
+    "DKB": {
+      "raw": "",
+      "score": "0.00"
+    },
+    "CE": {
+      "raw": "",
+      "score": "0.0"
+    },
+    "Quiz %": {
+      "raw": "100%",
+      "score": "0.34"
+    },
+    "Product Report %": {
+      "raw": "0%",
+      "score": "0.00"
+    },
+    "Valid Complaints": {
+      "raw": "0",
+      "score": "0.00"
+    }
+  },
+  "totalScore": 3.35,
+  "finalScore": 3.69,
+  "finalPct": 92.13,
+  "rank": 3,
+  "category": "B",
+  "agentCount": 0,
+  "agents": []
+}

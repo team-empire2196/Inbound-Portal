@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "tlId": "fahad-hridoy",
+  "tlName": "Fahad Hridoy",
+  "lineManager": "Mujib Islam",
+  "process": "Mass",
+  "month": "2026-11",
+  "sourceType": "pdf-bootstrap",
+  "tlKpi": {
+    "Self Attendance %": {
+      "raw": "100%"
+    },
+    "Active Agent % (A+ to C)": {
+      "raw": "90.5%",
+      "score": "2.00"
+    },
+    "Attrition %": {
+      "raw": "",
+      "score": "0.20"
+    },
+    "Monthly Answered Call %": {
+      "raw": "99.39%",
+      "score": "0.20"
+    },
+    "AWT": {
+      "raw": "1.61",
+      "score": "0.20"
+    },
+    "FCR %": {
+      "raw": "91.15%",
+      "score": "0.05"
+    },
+    "CSAT %": {
+      "raw": "89.81%",
+      "score": "0.40"
+    },
+    "Shrinkage %": {
+      "raw": "23.10%",
+      "score": "0.20"
+    },
+    "AHT": {
+      "raw": "214.12",
+      "score": "0.00"
+    },
+    "Adherence %": {
+      "raw": "91.51%",
+      "score": "0.00"
+    },
+    "DKB": {
+      "raw": "",
+      "score": "0.00"
+    },
+    "CE": {
+      "raw": "",
+      "score": "0.0"
+    },
+    "Quiz %": {
+      "raw": "100%",
+      "score": "0.33"
+    },
+    "Product Report %": {
+      "raw": "0%",
+      "score": "0.00"
+    },
+    "Valid Complaints": {
+      "raw": "0",
+      "score": "0.00"
+    }
+  },
+  "totalScore": 3.25,
+  "finalScore": 3.58,
+  "finalPct": 89.38,
+  "rank": 4,
+  "category": "B",
+  "agentCount": 0,
+  "agents": []
+}

@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "tlId": "md-ariful-islam-niloy",
+  "tlName": "Md Ariful Islam Niloy",
+  "lineManager": "Mujib Islam",
+  "process": "Premium",
+  "month": "2026-11",
+  "sourceType": "pdf-bootstrap",
+  "tlKpi": {
+    "Self Attendance %": {
+      "raw": "100%"
+    },
+    "Active Agent % (A+ to C)": {
+      "raw": "61.5%",
+      "score": "0.00"
+    },
+    "Attrition %": {
+      "raw": "",
+      "score": "0.20"
+    },
+    "Monthly Answered Call %": {
+      "raw": "99.58%",
+      "score": "0.20"
+    },
+    "AWT": {
+      "raw": "2.45",
+      "score": "0.20"
+    },
+    "FCR %": {
+      "raw": "91.02%",
+      "score": "0.05"
+    },
+    "CSAT %": {
+      "raw": "93.29%",
+      "score": "0.60"
+    },
+    "Shrinkage %": {
+      "raw": "26.33%",
+      "score": "0.20"
+    },
+    "AHT": {
+      "raw": "243.73",
+      "score": "0.00"
+    },
+    "Adherence %": {
+      "raw": "83.62%",
+      "score": "0.15"
+    },
+    "DKB": {
+      "raw": "",
+      "score": "0.00"
+    },
+    "CE": {
+      "raw": "",
+      "score": "0.0"
+    },
+    "Quiz %": {
+      "raw": "0%",
+      "score": "0.00"
+    },
+    "Product Report %": {
+      "raw": "0%",
+      "score": "0.00"
+    },
+    "Valid Complaints": {
+      "raw": "0",
+      "score": "0.00"
+    }
+  },
+  "totalScore": 1.45,
+  "finalScore": 1.31,
+  "finalPct": 32.63,
+  "rank": 15,
+  "category": "D",
+  "agentCount": 0,
+  "agents": []
+}

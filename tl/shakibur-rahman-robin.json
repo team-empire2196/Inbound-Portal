@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "tlId": "shakibur-rahman-robin",
+  "tlName": "Shakibur Rahman Robin",
+  "lineManager": "Rakib Islam",
+  "process": "Mass",
+  "month": "2026-11",
+  "sourceType": "pdf-bootstrap",
+  "tlKpi": {
+    "Self Attendance %": {
+      "raw": "100%"
+    },
+    "Active Agent % (A+ to C)": {
+      "raw": "0.0%",
+      "score": "0.00"
+    },
+    "Attrition %": {
+      "raw": "",
+      "score": "0.20"
+    },
+    "Monthly Answered Call %": {
+      "raw": "99.39%",
+      "score": "0.20"
+    },
+    "AWT": {
+      "raw": "1.61",
+      "score": "0.20"
+    },
+    "FCR %": {
+      "raw": "90.30%",
+      "score": "0.00"
+    },
+    "CSAT %": {
+      "raw": "90.58%",
+      "score": "0.60"
+    },
+    "Shrinkage %": {
+      "raw": "27.48%",
+      "score": "0.20"
+    },
+    "AHT": {
+      "raw": "231.23",
+      "score": "0.00"
+    },
+    "Adherence %": {
+      "raw": "93.56%",
+      "score": "0.00"
+    },
+    "DKB": {
+      "raw": "",
+      "score": "0.00"
+    },
+    "CE": {
+      "raw": "",
+      "score": "0.0"
+    },
+    "Quiz %": {
+      "raw": "100%",
+      "score": "0.14"
+    },
+    "Product Report %": {
+      "raw": "0%",
+      "score": "0.00"
+    },
+    "Valid Complaints": {
+      "raw": "0",
+      "score": "0.00"
+    }
+  },
+  "totalScore": 1.4,
+  "finalScore": 1.54,
+  "finalPct": 38.5,
+  "rank": 7,
+  "category": "D",
+  "agentCount": 0,
+  "agents": []
+}

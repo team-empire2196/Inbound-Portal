@@ -1,0 +1,97 @@
+/* login-anim.css - paint/boy reveal animation for the login card. Add-on only. */
+.anim-scene {
+  position: absolute; inset: 0; pointer-events: none; z-index: 5;
+}
+.anim-scene.done { display: none; }
+
+.boy {
+  position: absolute; left: -10px; bottom: 30px; width: 170px; z-index: 6;
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,0.35));
+  transform-origin: bottom center;
+}
+.boy svg { width: 100%; height: auto; display: block; }
+
+/* Paint stream from bucket toward card */
+.paint-stream {
+  position: absolute;
+  left: 120px; bottom: 210px;
+  width: 180px; height: 120px;
+  z-index: 7; opacity: 0;
+  background:
+    radial-gradient(ellipse 18px 10px at 85% 25%, rgba(212,160,23,0.95) 0%, rgba(212,160,23,0.0) 70%),
+    radial-gradient(ellipse 10px 8px at 70% 40%, rgba(240,194,74,0.95) 0%, rgba(240,194,74,0.0) 70%),
+    radial-gradient(ellipse 10px 8px at 55% 55%, rgba(212,160,23,0.9) 0%, rgba(212,160,23,0.0) 70%),
+    radial-gradient(ellipse 8px 6px at 40% 68%, rgba(240,194,74,0.9) 0%, rgba(240,194,74,0.0) 70%);
+  filter: blur(0.5px);
+  transform: rotate(-10deg);
+}
+
+/* Splat behind/over card reveal point */
+.paint-splat {
+  position: absolute; left: 55%; top: 52%;
+  width: 420px; height: 360px;
+  transform: translate(-50%, -50%) scale(0.2);
+  z-index: 4; opacity: 0;
+}
+.splat-blob {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 45% 45%, #f0c24a 0%, #d4a017 35%, #c08a0a 60%, #b07a00 100%);
+  border-radius: 58% 42% 55% 45% / 48% 52% 48% 52%;
+  filter: drop-shadow(0 10px 24px rgba(0,0,0,0.25));
+}
+.splat-blob::before,
+.splat-blob::after {
+  content: ""; position: absolute; background: #d4a017; border-radius: 50%;
+}
+.splat-blob::before {
+  width: 120px; height: 140px; left: -30px; top: 60px;
+  border-radius: 70% 30% 60% 40% / 50% 50% 50% 50%;
+  box-shadow: 60px -70px 0 10px #dca81a, 260px -30px 0 -10px #d4a017, 320px 80px 0 -20px #dca81a, 280px 210px 0 -5px #c99510, 40px 250px 0 -15px #d4a017;
+}
+.splat-blob::after {
+  width: 70px; height: 90px; right: -10px; top: 30px;
+  border-radius: 40% 60% 45% 55% / 55% 45% 55% 45%;
+  box-shadow: -40px 220px 0 0 #d4a017, -260px 200px 0 -10px #dca81a;
+}
+.splat-drip {
+  position: absolute; width: 18px; background: linear-gradient(to bottom, #d4a017, #c08a0a);
+  border-radius: 0 0 20px 20px; top: 78%;
+}
+.splat-drip.d1 { left: 22%; height: 70px; width: 16px; border-radius: 40% 40% 50% 50%; }
+.splat-drip.d2 { left: 52%; height: 95px; width: 20px; top: 82%; }
+.splat-drip.d3 { left: 72%; height: 55px; width: 14px; top: 80%; }
+.splat-droplet {
+  position: absolute; background: #e0ad22; border-radius: 50% 50% 50% 50%;
+}
+.splat-droplet.s1 { width: 18px; height: 18px; left: 8%; top: 18%; }
+.splat-droplet.s2 { width: 12px; height: 12px; right: 6%; top: 52%; }
+.splat-droplet.s3 { width: 22px; height: 22px; right: 18%; top: 10%; }
+.splat-droplet.s4 { width: 10px; height: 10px; left: 35%; top: 2%; }
+
+/* Login card reveal base state (JS controls animation; visible by default for no-JS fallback) */
+.login-card {
+  position: relative; z-index: 10;
+  will-change: clip-path, transform, opacity;
+}
+.login-card.revealed {
+  clip-path: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* When animation is running, keep card above splat */
+.login-stage .login-card { z-index: 10; }
+
+@media (max-width: 680px) {
+  .boy { width: 120px; left: -20px; bottom: 10px; opacity: 0.9; }
+  .paint-splat { width: 300px; height: 280px; }
+  .paint-stream { left: 70px; bottom: 140px; width: 120px; height: 90px; }
+}
+@media (max-width: 420px) {
+  .boy { width: 95px; left: -18px; bottom: 0; }
+  .paint-splat { width: 260px; height: 240px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anim-scene { display: none !important; }
+  .login-card { clip-path: none !important; opacity: 1 !important; transform: none !important; }
+}

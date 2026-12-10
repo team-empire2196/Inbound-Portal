@@ -1,0 +1,18 @@
+{
+  "_warning": "This is a SAMPLE. Real file is config/users.json generated/maintained by scripts/make_users.py. Store ONLY SHA-256 hashes, never plain passwords.",
+  "admin": {
+    "user": "admin",
+    "passwordHash": "<sha256-hex>"
+  },
+  "agentCommonPasswordHash": "<sha256-hex>",
+  "individualPasswords": {
+    "genex.example": "<sha256-hex>"
+  },
+  "teamLeaders": {
+    "tl.login.example": {
+      "passwordHash": "<sha256-hex>",
+      "tlId": "878",
+      "name": "Example TL"
+    }
+  }
+}

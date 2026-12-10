@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "tlId": "mohammad-imam-hossain",
+  "tlName": "Mohammad Imam Hossain",
+  "lineManager": "Mujib Islam",
+  "process": "Mass",
+  "month": "2026-11",
+  "sourceType": "pdf-bootstrap",
+  "tlKpi": {
+    "Self Attendance %": {
+      "raw": "100%"
+    },
+    "Active Agent % (A+ to C)": {
+      "raw": "100.0%",
+      "score": "2.00"
+    },
+    "Attrition %": {
+      "raw": "",
+      "score": "0.20"
+    },
+    "Monthly Answered Call %": {
+      "raw": "99.39%",
+      "score": "0.20"
+    },
+    "AWT": {
+      "raw": "1.61",
+      "score": "0.20"
+    },
+    "FCR %": {
+      "raw": "91.46%",
+      "score": "0.05"
+    },
+    "CSAT %": {
+      "raw": "91.91%",
+      "score": "0.60"
+    },
+    "Shrinkage %": {
+      "raw": "28.29%",
+      "score": "0.20"
+    },
+    "AHT": {
+      "raw": "203.93",
+      "score": "0.00"
+    },
+    "Adherence %": {
+      "raw": "92.78%",
+      "score": "0.00"
+    },
+    "DKB": {
+      "raw": "",
+      "score": "0.00"
+    },
+    "CE": {
+      "raw": "",
+      "score": "0.0"
+    },
+    "Quiz %": {
+      "raw": "100%",
+      "score": "0.35"
+    },
+    "Product Report %": {
+      "raw": "0%",
+      "score": "0.00"
+    },
+    "Valid Complaints": {
+      "raw": "0",
+      "score": "0.00"
+    }
+  },
+  "totalScore": 3.45,
+  "finalScore": 3.8,
+  "finalPct": 94.88,
+  "rank": 1,
+  "category": "B",
+  "agentCount": 0,
+  "agents": []
+}

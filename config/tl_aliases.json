@@ -1,0 +1,7 @@
+{
+  "_comment": "Map variant TL name spellings to one canonical name. Keys and values are normalized by the build script (case, dots, extra spaces) but keep them readable here.",
+  "aliases": {
+    "Md. Hasibul Hosain": "Md Hasibul Hosain",
+    "Hasibul Hosain": "Md Hasibul Hosain"
+  }
+}

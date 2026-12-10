@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "tlId": "md-hasibul-hosain",
+  "tlName": "Md. Hasibul Hosain",
+  "lineManager": "Rakib Islam",
+  "process": "Premium",
+  "month": "2026-11",
+  "sourceType": "pdf-bootstrap",
+  "tlKpi": {
+    "Self Attendance %": {
+      "raw": "100%"
+    },
+    "Active Agent % (A+ to C)": {
+      "raw": "0.0%",
+      "score": "0.00"
+    },
+    "Attrition %": {
+      "raw": "",
+      "score": "0.20"
+    },
+    "Monthly Answered Call %": {
+      "raw": "99.58%",
+      "score": "0.20"
+    },
+    "AWT": {
+      "raw": "2.45",
+      "score": "0.20"
+    },
+    "FCR %": {
+      "raw": "93.62%",
+      "score": "0.20"
+    },
+    "CSAT %": {
+      "raw": "92.99%",
+      "score": "0.60"
+    },
+    "Shrinkage %": {
+      "raw": "19.54%",
+      "score": "0.20"
+    },
+    "AHT": {
+      "raw": "242.61",
+      "score": "0.00"
+    },
+    "Adherence %": {
+      "raw": "95.83%",
+      "score": "0.00"
+    },
+    "DKB": {
+      "raw": "",
+      "score": "0.00"
+    },
+    "CE": {
+      "raw": "",
+      "score": "0.0"
+    },
+    "Quiz %": {
+      "raw": "100%",
+      "score": "0.16"
+    },
+    "Product Report %": {
+      "raw": "0%",
+      "score": "0.00"
+    },
+    "Valid Complaints": {
+      "raw": "0",
+      "score": "0.00"
+    }
+  },
+  "totalScore": 1.6,
+  "finalScore": 1.76,
+  "finalPct": 44.0,
+  "rank": 5,
+  "category": "D",
+  "agentCount": 0,
+  "agents": []
+}

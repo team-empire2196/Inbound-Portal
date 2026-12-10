@@ -1,0 +1,10 @@
+{
+  "_warning": "Store ONLY SHA-256 hashes. Never plain passwords. Replace these defaults before real use.",
+  "admin": {
+    "user": "admin",
+    "passwordHash": "e86f78a8a3caf0b60d8e74e5942aa6d86dc150cd3c03338aef25b7d2d7e3acc7"
+  },
+  "agentCommonPasswordHash": "c3206ca954a4953c1c1b82b4167bd097deab0e228207e3b3296237e369f39d34",
+  "individualPasswords": {},
+  "teamLeaders": {}
+}

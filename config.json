@@ -1,0 +1,55 @@
+{
+  "officeName": "Genex Infosys Ltd",
+  "site": "CTG & DHK",
+  "sites": [
+    "CTG",
+    "DHK"
+  ],
+  "brand": {
+    "navy": "#0b1f3a",
+    "gold": "#d4a017"
+  },
+  "admin": {
+    "user": "admin"
+  },
+  "backendUrl": "",
+  "salaryRates": {
+    "basicPerHour": {
+      "Premium": 57,
+      "Mass": 50
+    },
+    "kpiBonusPerHour": {
+      "A+": 10,
+      "A": 10,
+      "B": 8,
+      "C": 5,
+      "D": 0
+    },
+    "breakPercent": 11.5
+  },
+  "rosterShiftOptions": [
+    "07:00-16:00",
+    "08:00-17:00",
+    "09:00-17:00",
+    "12:00-21:00",
+    "14:00-23:00",
+    "15:00-23:00",
+    "16:00-23:00",
+    "17:00-23:00",
+    "18:00-00:00",
+    "Night (21:00-07:00)",
+    "DayOff"
+  ],
+  "floorSupervisors": [
+    "Supervisor 1",
+    "Supervisor 2",
+    "Supervisor 3"
+  ],
+  "dataVersion": "2026-11-pdf-bootstrap",
+  "github": {
+    "owner": "",
+    "repo": "",
+    "branch": "main",
+    "dataPath": "public/data"
+  }
+}

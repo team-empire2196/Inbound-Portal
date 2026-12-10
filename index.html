@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Genex Infosys Ltd - Performance Portal</title>
+  <meta name="description" content="Genex Infosys Ltd Office Performance Portal (CTG & DHK) - KPI, salary, attendance, quality and operations dashboard." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="login-anim.css" />
+</head>
+<body>
+  <!-- Ambient background canvas (changes per page) -->
+  <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-watermark" aria-hidden="true">
+    <img src="logo.png" alt="" />
+  </div>
+
+  <!-- Page transition overlay -->
+  <div id="pageTransition" class="page-transition" aria-hidden="true">
+    <div class="pt-glow">
+      <div class="pt-rings">
+        <span></span><span></span><span></span>
+      </div>
+      <img src="logo.png" alt="Genex" class="pt-logo" />
+      <div class="pt-flare"></div>
+      <div class="pt-scanlines"></div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div id="toastWrap" class="toast-wrap" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ==================== LOGIN SCREEN ==================== -->
+  <section id="loginScreen" class="screen login-screen active">
+    <canvas id="galaxyCanvas" class="galaxy-canvas" aria-hidden="true"></canvas>
+    <div class="login-overlay">
+      <div class="login-brand-top">
+        <img src="logo.png" alt="Genex Infosys Ltd" class="login-logo" />
+        <div class="login-brand-text">
+          <div class="login-brand-name">Genex Infosys Ltd</div>
+          <div class="login-brand-sub">Office Performance Portal <span class="site-badge">CTG &amp; DHK</span></div>
+        </div>
+      </div>
+
+      <div class="login-stage" id="loginStage">
+        <!-- Cartoon boy + paint (login-anim.js drives this) -->
+        <div class="anim-scene" id="animScene" aria-hidden="true">
+          <div class="paint-splat" id="paintSplat">
+            <div class="splat-blob"></div>
+            <div class="splat-drip d1"></div>
+            <div class="splat-drip d2"></div>
+            <div class="splat-drip d3"></div>
+            <div class="splat-droplet s1"></div>
+            <div class="splat-droplet s2"></div>
+            <div class="splat-droplet s3"></div>
+            <div class="splat-droplet s4"></div>
+          </div>
+          <div class="paint-stream" id="paintStream"></div>
+          <div class="boy" id="animBoy">
+            <!-- Simple SVG cartoon boy with bucket -->
+            <svg viewBox="0 0 180 260" width="180" height="260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cartoon character">
+              <defs>
+                <linearGradient id="shirtG" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#2a6fbf"/>
+                  <stop offset="100%" stop-color="#0b3d6e"/>
+                </linearGradient>
+                <linearGradient id="skinG" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#f7d7b5"/>
+                  <stop offset="100%" stop-color="#e8bf96"/>
+                </linearGradient>
+              </defs>
+              <!-- legs -->
+              <rect x="68" y="175" width="16" height="55" rx="7" fill="#2b3a55"/>
+              <rect x="96" y="175" width="16" height="55" rx="7" fill="#24324a"/>
+              <ellipse cx="74" cy="232" rx="18" ry="8" fill="#1a2233"/>
+              <ellipse cx="106" cy="232" rx="18" ry="8" fill="#1a2233"/>
+              <!-- body/shirt -->
+              <path d="M55 110 Q90 100 125 110 L130 178 Q90 188 50 178 Z" fill="url(#shirtG)"/>
+              <path d="M80 110 L90 135 L100 110" fill="#163a63"/>
+              <!-- left arm holding bucket -->
+              <path d="M58 120 Q30 145 38 175" stroke="url(#shirtG)" stroke-width="16" stroke-linecap="round" fill="none"/>
+              <circle cx="38" cy="178" r="8" fill="url(#skinG)"/>
+              <!-- right arm throwing -->
+              <path id="throwArm" d="M122 122 Q150 110 162 92" stroke="url(#shirtG)" stroke-width="16" stroke-linecap="round" fill="none"/>
+              <circle id="throwHand" cx="162" cy="90" r="8" fill="url(#skinG)"/>
+              <!-- bucket -->
+              <g id="paintBucket" transform="translate(10,155)">
+                <ellipse cx="28" cy="0" rx="24" ry="7" fill="#3a3a3a"/>
+                <path d="M6 0 L10 40 Q28 48 46 40 L50 0 Z" fill="#5a5a5a"/>
+                <ellipse cx="28" cy="0" rx="20" ry="5" fill="#d4a017"/>
+                <path d="M18 -2 Q28 -18 38 -2" stroke="#888" stroke-width="3" fill="none"/>
+                <!-- paint splash on bucket rim -->
+                <path d="M10 2 Q18 -6 28 2 Q38 -4 46 3" fill="#d4a017" opacity="0.9"/>
+              </g>
+              <!-- neck -->
+              <rect x="82" y="92" width="16" height="20" rx="6" fill="url(#skinG)"/>
+              <!-- head -->
+              <ellipse cx="90" cy="62" rx="34" ry="36" fill="url(#skinG)"/>
+              <!-- hair -->
+              <path d="M58 58 Q60 22 92 20 Q124 24 124 60 Q118 44 90 42 Q64 44 58 58 Z" fill="#2a1a10"/>
+              <path d="M58 58 Q56 70 62 78 Q58 66 64 56 Z" fill="#2a1a10"/>
+              <!-- face -->
+              <circle cx="78" cy="64" r="4" fill="#2a1a10"/>
+              <circle cx="102" cy="64" r="4" fill="#2a1a10"/>
+              <circle cx="79.5" cy="62.5" r="1.5" fill="#fff"/>
+              <circle cx="103.5" cy="62.5" r="1.5" fill="#fff"/>
+              <path d="M86 72 Q90 76 94 72" stroke="#8a5a3a" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M78 84 Q90 92 102 84" stroke="#a05a4a" stroke-width="2.2" fill="#fff" stroke-linecap="round"/>
+              <circle cx="72" cy="76" r="4" fill="#f2a6a6" opacity="0.45"/>
+              <circle cx="108" cy="76" r="4" fill="#f2a6a6" opacity="0.45"/>
+              <!-- cap -->
+              <path d="M56 44 Q90 30 124 44 L122 52 Q90 46 58 52 Z" fill="#d4a017"/>
+              <ellipse cx="90" cy="44" rx="36" ry="6" fill="#e6b93a"/>
+              <rect x="118" y="40" width="18" height="6" rx="3" fill="#d4a017"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Login card (revealed by animation) -->
+        <div class="login-card" id="loginCard">
+          <div class="login-card-inner">
+            <div class="login-card-badge">Secure access</div>
+            <h1 class="login-title">Welcome back</h1>
+            <p class="login-subtitle">Sign in to Genex Infosys Ltd Performance Portal</p>
+
+            <form id="loginForm" class="login-form" autocomplete="on" novalidate>
+              <label class="field">
+                <span class="field-label">Username / Genex ID</span>
+                <div class="field-input-wrap">
+                  <span class="field-icon">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
+                  </span>
+                  <input id="loginUsername" name="username" type="text" class="field-input" placeholder="e.g. genex.name or admin" autocomplete="username" required />
+                </div>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Password</span>
+                <div class="field-input-wrap">
+                  <span class="field-icon">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
+                  </span>
+                  <input id="loginPassword" name="password" type="password" class="field-input" placeholder="Enter password" autocomplete="current-password" required />
+                  <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password" title="Show password">
+                    <svg id="pwEye" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.8"/></svg>
+                  </button>
+                </div>
+              </label>
+
+              <div id="loginError" class="login-error" role="alert" aria-live="polite"></div>
+
+              <button type="submit" class="btn-primary btn-login" id="loginBtn">
+                <span>Log in</span>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </form>
+
+            <div class="login-meta">
+              <span class="login-meta-dot"></span>
+              <span>CTG &amp; DHK &bull; Genex Infosys Ltd</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button id="skipAnimBtn" class="skip-anim-btn" type="button">Skip</button>
+
+      <div class="login-footer">
+        <span>&copy; <span id="footerYear"></span> Genex Infosys Ltd</span>
+        <span class="login-footer-sep">&bull;</span>
+        <span>Performance Portal</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== WELCOME SCREEN ==================== -->
+  <section id="welcomeScreen" class="screen welcome-screen">
+    <canvas id="warpCanvas" class="warp-canvas" aria-hidden="true"></canvas>
+    <div class="welcome-content">
+      <div class="welcome-logo-wrap">
+        <div class="welcome-glow-ring"></div>
+        <img src="logo.png" alt="Genex Infosys Ltd" class="welcome-logo" id="welcomeLogo" />
+        <div id="welcomeAvatar" class="welcome-avatar" aria-hidden="true"></div>
+      </div>
+      <div class="welcome-kicker">GENEX INFOSYS LTD</div>
+      <h2 class="welcome-title" id="welcomeTitle"><span id="welcomeTyped"></span><span class="typed-cursor">|</span></h2>
+      <p class="welcome-greeting" id="welcomeGreeting"></p>
+      <p class="welcome-quote" id="welcomeQuote"></p>
+
+      <div class="welcome-stats" id="welcomeStats">
+        <div class="wstat">
+          <div class="wstat-value" id="wstatScore">--</div>
+          <div class="wstat-label">Final Score</div>
+        </div>
+        <div class="wstat">
+          <div class="wstat-value" id="wstatRank">--</div>
+          <div class="wstat-label">Rank / Status</div>
+        </div>
+        <div class="wstat">
+          <div class="wstat-value" id="wstatSite">CTG+DHK</div>
+          <div class="wstat-label">Site</div>
+        </div>
+      </div>
+
+      <div class="empire-bar-wrap">
+        <div class="empire-bar-label">Empire Power</div>
+        <div class="empire-bar"><div class="empire-bar-fill" id="empireBarFill"></div></div>
+      </div>
+
+      <div class="welcome-actions">
+        <button id="enterAppBtn" class="btn-primary btn-enter">
+          <span>Enter Portal</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <button id="skipWelcomeBtn" class="btn-ghost">Skip</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== APP SHELL ==================== -->
+  <div id="appShell" class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="logo.png" alt="Genex" class="sidebar-logo" />
+        <div class="sidebar-brand-text">
+          <div class="sidebar-brand-name">Genex Infosys</div>
+          <div class="sidebar-brand-sub">Performance Portal</div>
+        </div>
+        <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-user" id="sidebarUser">
+        <div class="sidebar-avatar" id="sidebarAvatar"><span id="sidebarAvatarLetter">G</span></div>
+        <div class="sidebar-user-meta">
+          <div class="sidebar-user-name" id="sidebarUserName">User</div>
+          <div class="sidebar-user-role" id="sidebarUserRole">Role</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="Main navigation">
+        <!-- injected by JS based on role -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-site">CTG &amp; DHK</div>
+        <div class="sidebar-version" id="sidebarVersion">v1.0</div>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main -->
+    <div class="main-wrap">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <button class="btn-logout-top" id="logoutBtn" title="Logout">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+            <span>Logout</span>
+          </button>
+          <div class="topbar-brand-mini">
+            <img src="logo.png" alt="Genex" />
+          </div>
+        </div>
+
+        <div class="topbar-center">
+          <div class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-search-wrap" id="topbarSearchWrap">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" class="search-icon"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="globalSearch" type="search" class="topbar-search" placeholder="Search agent / EID / Genex ID / TL..." aria-label="Global search" />
+            <div id="searchDropdown" class="search-dropdown"></div>
+          </div>
+
+          <select id="monthSelect" class="topbar-select" aria-label="Month">
+            <option value="2026-11">Nov 2026</option>
+          </select>
+
+          <select id="siteSelect" class="topbar-select" aria-label="Site filter">
+            <option value="all">All Sites</option>
+            <option value="CTG">CTG</option>
+            <option value="DHK">DHK</option>
+          </select>
+
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark">
+            <svg id="themeIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 9 9c0-.5 0-.9-.1-1.3A7 7 0 0 1 12 3Z"/></svg>
+          </button>
+
+          <button class="icon-btn admin-only" id="updateDataBtn" aria-label="Update data" title="Update Data (Admin)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4v5h.582m14.356 2A8.001 8.001 0 0 0 4.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 0 1-13.357 2m13.357-2H15"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Page content -->
+      <main class="content" id="mainContent">
+
+        <!-- ========== OVERVIEW (CTG & DHK) ========== -->
+        <div id="view-overview" class="view">
+          <div class="page-head">
+            <div>
+              <div class="page-kicker">Office Performance</div>
+              <h2 class="page-title">CTG &amp; DHK Overview</h2>
+              <p class="page-sub" id="overviewSub">All team leaders and agents performance snapshot.</p>
+            </div>
+            <div class="page-head-actions">
+              <button class="btn-soft" id="refreshDataBtn" title="Reload data">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4v5h.582m14.356 2A8.001 8.001 0 0 0 4.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 0 1-13.357 2m13.357-2H15"/></svg>
+                <span>Refresh</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="stat-strip" id="overviewStatStrip">
+            <div class="stat-pill"><span class="stat-pill-label">Site</span><span class="stat-pill-value" id="statSite">CTG & DHK</span></div>
+            <div class="stat-pill"><span class="stat-pill-label">Team Leaders</span><span class="stat-pill-value" id="statTLs">0</span></div>
+            <div class="stat-pill"><span class="stat-pill-label">Agents</span><span class="stat-pill-value" id="statAgents">0</span></div>
+            <div class="stat-pill"><span class="stat-pill-label">Avg Final Score</span><span class="stat-pill-value" id="statAvgScore">--</span></div>
+            <div class="stat-pill"><span class="stat-pill-label">Month</span><span class="stat-pill-value" id="statMonth">--</span></div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-head">
+              <h3 class="section-title">KPI Parameter Cards</h3>
+              <p class="section-sub">Click a card to see Team-Leader-wise breakdown.</p>
+            </div>
+            <div class="kpi-cards-grid" id="overviewKpiCards">
+              <!-- cards injected by JS -->
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-head">
+                <h3 class="panel-title">Team Leader Leaderboard</h3>
+                <span class="panel-sub">by Final Score / %</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="tlLeaderboardTable">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Team Leader</th>
+                      <th>Line Manager</th>
+                      <th>Process</th>
+                      <th>Agents</th>
+                      <th>Final %</th>
+                      <th>Category</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tlLeaderboardBody">
+                    <tr><td colspan="7" class="empty-cell">Loading...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h3 class="panel-title">Grade Distribution</h3>
+                <span class="panel-sub">TL-level (from summary)</span>
+              </div>
+              <div class="grade-bars" id="gradeBars"></div>
+              <div class="donut-wrap">
+                <canvas id="gradeDonut" width="280" height="280" aria-label="Grade distribution chart"></canvas>
+                <div class="donut-legend" id="gradeLegend"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3 class="panel-title">All Team Leaders</h3>
+              <div class="panel-head-right">
+                <input id="tlSearchInput" class="inline-search" type="search" placeholder="Filter team leaders..." />
+                <button class="btn-soft btn-sm" id="exportTLBtn">Export CSV</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="tlTable">
+                <thead>
+                  <tr>
+                    <th class="sortable" data-sort="name">Team Leader</th>
+                    <th class="sortable" data-sort="lineManager">Line Manager</th>
+                    <th class="sortable" data-sort="process">Process</th>
+                    <th class="sortable" data-sort="agentCount">Agents</th>
+                    <th class="sortable" data-sort="finalPct">Final %</th>
+                    <th class="sortable" data-sort="category">Category</th>
+                    <th class="sortable" data-sort="rank">Rank</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="tlTableBody">
+                  <tr><td colspan="8" class="empty-cell">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== KPI PARAMETER DRILLDOWN (TL-wise) ========== -->
+        <div id="view-kpi-drill" class="view">
+          <div class="page-head">
+            <div>
+              <button class="back-link" id="kpiDrillBack">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+                <span>Back</span>
+              </button>
+              <div class="page-kicker">KPI Drill-down</div>
+              <h2 class="page-title" id="kpiDrillTitle">Parameter</h2>
+              <p class="page-sub" id="kpiDrillSub">Team-leader-wise breakdown.</p>
+            </div>
+            <div class="page-head-actions">
+              <button class="btn-soft btn-sm" id="exportKpiDrillBtn">Export CSV</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h3 class="panel-title" id="kpiDrillTableTitle">Team Leader wise</h3>
+              <div class="panel-head-right">
+                <input id="kpiDrillSearch" class="inline-search" type="search" placeholder="Filter..." />
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead id="kpiDrillThead"></thead>
+                <tbody id="kpiDrillTbody"><tr><td class="empty-cell">Loading...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== TEAM LEADER PAGE ========== -->
+        <div id="view-tl" class="view">
+          <div class="page-head">
+            <div>
+              <button class="back-link" id="tlBackBtn">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+                <span>Back to Overview</span>
+              </button>
+              <div class="page-kicker">Team Leader</div>
+              <h2 class="page-title" id="tlPageTitle">Team Leader</h2>
+              <p class="page-sub" id="tlPageSub">Team performance summary.</p>
+            </div>
+          </div>
+
+          <div class="profile-hero tl-hero">
+            <div class="profile-hero-left">
+              <div class="profile-avatar tl-avatar" id="tlAvatar"><span id="tlAvatarLetter">T</span></div>
+              <div class="profile-hero-meta">
+                <div class="profile-name" id="tlHeroName">--</div>
+                <div class="profile-meta-line" id="tlHeroMeta">--</div>
+                <div class="profile-badges" id="tlHeroBadges"></div>
+              </div>
+            </div>
+            <div class="profile-hero-right">
+              <div class="score-ring-wrap">
+                <svg class="score-ring" viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="52" class="score-ring-bg"/>
+                  <circle cx="60" cy="60" r="52" class="score-ring-fill" id="tlScoreRing"/>
+                </svg>
+                <div class="score-ring-center">
+                  <div class="score-ring-value" id="tlScoreValue">--</div>
+                  <div class="score-ring-label">Final %</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-head">
+              <h3 class="section-title">Team KPI Summary</h3>
+              <p class="section-sub">This TL's KPI values (from report). Click a card for parameter drill context.</p>
+            </div>
+            <div class="kpi-cards-grid" id="tlKpiCards"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3 class="panel-title">Agents in this team</h3>
+              <div class="panel-head-right">
+                <input id="tlAgentSearch" class="inline-search" type="search" placeholder="Search agent..." />
+                <button class="btn-soft btn-sm" id="exportTlAgentsBtn">Export CSV</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Agent</th>
+                    <th>EID</th>
+                    <th>Genex ID</th>
+                    <th>Process</th>
+                    <th>Final %</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="tlAgentsBody">
+                  <tr><td colspan="7" class="empty-cell">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="panel-note" id="tlAgentNote"></div>
+          </div>
+        </div>
+
+        <!-- ========== AGENT PAGE (My Performance / Agent detail) ========== -->
+        <div id="view-agent" class="view">
+          <div class="page-head">
+            <div>
+              <button class="back-link" id="agentBackBtn">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+                <span>Back</span>
+              </button>
+              <div class="page-kicker">Agent Performance</div>
+              <h2 class="page-title" id="agentPageTitle">My Performance</h2>
+              <p class="page-sub" id="agentPageSub">Personal KPI detail.</p>
+            </div>
+          </div>
+
+          <div id="agentRosterBanner" class="notice-banner" style="display:none;">
+            <div class="notice-banner-icon">📋</div>
+            <div class="notice-banner-text">
+              <strong>আগামীকালের রোস্টার রিকোয়ারমেন্ট জমা দিন।</strong>
+              <span>আপনার আগামীকালের roster requirement এখনো জমা হয়নি।</span>
+            </div>
+            <button class="btn-soft btn-sm" id="goRosterFromBanner">Submit now</button>
+          </div>
+
+          <div class="profile-hero agent-hero">
+            <div class="profile-hero-left">
+              <div class="profile-avatar agent-avatar" id="agentAvatar"><span id="agentAvatarLetter">A</span></div>
+              <div class="profile-hero-meta">
+                <div class="profile-name" id="agentHeroName">--</div>
+                <div class="profile-meta-line" id="agentHeroMeta">--</div>
+                <div class="profile-badges" id="agentHeroBadges"></div>
+              </div>
+            </div>
+            <div class="profile-hero-right">
+              <div class="score-ring-wrap">
+                <svg class="score-ring" viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="52" class="score-ring-bg"/>
+                  <circle cx="60" cy="60" r="52" class="score-ring-fill" id="agentScoreRing"/>
+                </svg>
+                <div class="score-ring-center">
+                  <div class="score-ring-value" id="agentScoreValue">--</div>
+                  <div class="score-ring-label">Final %</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-head">
+              <h3 class="section-title">KPI Metrics</h3>
+              <p class="section-sub">Click a card to see details. (Detail rows come from the Excel build; PDF bootstrap shows summary values only.)</p>
+            </div>
+            <div class="kpi-cards-grid" id="agentKpiCards"></div>
+          </div>
+
+          <div class="panel" id="agentDetailPanel">
+            <div class="panel-head">
+              <h3 class="panel-title" id="agentDetailTitle">Detail</h3>
+              <button class="btn-soft btn-sm" id="agentDetailClose">Close</button>
+            </div>
+            <div id="agentDetailBody" class="detail-body">
+              <div class="empty-state">Select a KPI card to see details.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== SALARY ========== -->
+        <div id="view-salary" class="view">
+          <div class="page-head">
+            <div>
+              <div class="page-kicker">Compensation</div>
+              <h2 class="page-title">Salary Data</h2>
+              <p class="page-sub" id="salarySub">Cycle-based salary calculation (Basic by skill + KPI bonus by bucket + break %).</p>
+            </div>
+            <div class="page-head-actions">
+              <select id="salaryCycleSelect" class="topbar-select">
+                <option value="previous">Previous salary cycle</option>
+                <option value="current">Current expected salary (in progress)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="salary-hero">
+            <div class="salary-hero-main">
+              <div class="salary-hero-label">Estimated Total</div>
+              <div class="salary-hero-value" id="salaryTotal">৳ 0</div>
+              <div class="salary-hero-note" id="salaryNote">Select a cycle to view calculation.</div>
+            </div>
+            <div class="salary-hero-stats">
+              <div class="salary-mini"><span class="salary-mini-label">Total Hours</span><span class="salary-mini-value" id="salaryHours">0</span></div>
+              <div class="salary-mini"><span class="salary-mini-label">Basic/hr</span><span class="salary-mini-value" id="salaryBasicRate">--</span></div>
+              <div class="salary-mini"><span class="salary-mini-label">KPI Bonus/hr</span><span class="salary-mini-value" id="salaryBonusRate">--</span></div>
+              <div class="salary-mini"><span class="salary-mini-label">Bucket</span><span class="salary-mini-value" id="salaryBucket">--</span></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-head"><h3 class="panel-title">Monthly breakdown</h3></div>
+              <div id="salaryBreakdown" class="salary-breakdown"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h3 class="panel-title">Daily hours (chart)</h3></div>
+              <div class="chart-wrap"><canvas id="salaryChart" width="800" height="320" aria-label="Daily hours chart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3 class="panel-title">Daily list</h3>
+              <div class="panel-head-right">
+                <input id="salaryDaySearch" class="inline-search" type="search" placeholder="Filter date..." />
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Date</th><th>Shift/Roster</th><th>Payroll Updated</th><th>Break %</th><th>Total</th><th>Pay</th></tr></thead>
+                <tbody id="salaryDailyBody"><tr><td colspan="6" class="empty-cell">No salary rows loaded. Upload the real Excel to build salary shards.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel admin-only-panel" id="salaryAdminPanel">
+            <div class="panel-head">
+              <h3 class="panel-title">Team / Agent salary summary (Admin)</h3>
+              <div class="panel-head-right">
+                <button class="btn-soft btn-sm" id="exportSalaryBtn">Export CSV</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Team Leader</th><th>Agent</th><th>EID</th><th>Cycle</th><th>Hours</th><th>Rate/hr</th><th>Bonus/hr</th><th>Total Pay</th></tr></thead>
+                <tbody id="salaryAdminBody"><tr><td colspan="8" class="empty-cell">Available after Excel salary build.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== CALLBACKS ========== -->
+        <div id="view-callbacks" class="view">
+          <div class="page-head">
+            <div>
+              <div class="page-kicker">Operations</div>
+              <h2 class="page-title">Pending Callback Input</h2>
+              <p class="page-sub">24 Hours / Supervisor callback log. Agents submit; Admin/TL can review.</p>
+            </div>
+          </div>
+
+          <div class="panel" id="callbackFormPanel">
+            <div class="panel-head"><h3 class="panel-title">Submit callback</h3></div>
+            <form id="callbackForm" class="form-grid">
+              <div class="field full">
+                <span class="field-label">Callback type</span>
+                <div class="chip-group" id="callbackTypeChips">
+                  <label class="chip"><input type="radio" name="cbType" value="24 Hours Callback" checked /><span>24 Hours Callback</span></label>
+                  <label class="chip"><input type="radio" name="cbType" value="Supervisor Callback" /><span>Supervisor Callback</span></label>
+                </div>
+              </div>
+              <label class="field"><span class="field-label">Customer number</span><input class="field-input" id="cbCustomerNumber" type="text" placeholder="01XXXXXXXXX" /></label>
+              <label class="field"><span class="field-label">Customer name</span><input class="field-input" id="cbCustomerName" type="text" placeholder="Customer name" /></label>
+              <label class="field full"><span class="field-label">Issue <span class="req">*</span></span><textarea class="field-input textarea" id="cbIssue" required placeholder="Issue details..."></textarea></label>
+              <label class="field"><span class="field-label">Due date-time</span><input class="field-input" id="cbDue" type="datetime-local" /></label>
+              <label class="field" id="cbSupervisorField" style="display:none;"><span class="field-label">Supervisor name</span>
+                <select class="field-input" id="cbSupervisor"><option value="">Select supervisor</option></select>
+              </label>
+              <label class="field full"><span class="field-label">Notes</span><textarea class="field-input textarea" id="cbNotes" placeholder="Optional notes..."></textarea></label>
+              <div class="form-actions full">
+                <button type="submit" class="btn-primary">Submit callback</button>
+                <span class="form-hint" id="callbackFormHint">Saved to shared sheet when connected; otherwise local device.</span>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel admin-only-panel" id="callbackListPanel">
+            <div class="panel-head">
+              <h3 class="panel-title">All callbacks</h3>
+              <div class="panel-head-right">
+                <select id="cbFilterType" class="topbar-select">
+                  <option value="all">All</option>
+                  <option value="24 Hours Callback">24 Hours</option>
+                  <option value="Supervisor Callback">Supervisor</option>
+                </select>
+                <select id="cbFilterTL" class="topbar-select"><option value="all">All TLs</option></select>
+                <select id="cbFilterAgent" class="topbar-select"><option value="all">All Agents</option></select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Due</th><th>Type</th><th>Agent</th><th>TL</th><th>Customer</th><th>Issue</th><th>Supervisor</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="callbackTableBody"><tr><td colspan="9" class="empty-cell">No callbacks yet.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== OBSERVATION ========== -->
+        <div id="view-observations" class="view">
+          <div class="page-head">
+            <div>
+              <div class="page-kicker">Quality</div>
+              <h2 class="page-title">Agent Observation</h2>
+              <p class="page-sub">CE / Empathy fail / Invalid complaint / DKB absent observations.</p>
+            </div>
+          </div>
+
+          <div class="obs-type-grid" id="obsTypeGrid">
+            <button class="obs-type-card" data-obs="ce"><span class="obs-type-icon">⚠️</span><span class="obs-type-title">CE Observation</span><span class="obs-type-sub">Critical error calls</span></button>
+            <button class="obs-type-card" data-obs="empathy"><span class="obs-type-icon">💬</span><span class="obs-type-title">Empathy Fail Observation</span><span class="obs-type-sub">Empathy fail calls</span></button>
+            <button class="obs-type-card" data-obs="invalid"><span class="obs-type-icon">📋</span><span class="obs-type-title">Invalid Complaint Observation</span><span class="obs-type-sub">Invalid escalation tickets</span></button>
+            <button class="obs-type-card" data-obs="dkb"><span class="obs-type-icon">📅</span><span class="obs-type-title">DKB Absent Observation</span><span class="obs-type-sub">Absent dates</span></button>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3 class="panel-title" id="obsPanelTitle">Select an observation type</h3>
+              <div class="panel-head-right">
+                <span class="pill-muted" id="obsCountPill">0 items</span>
+              </div>
+            </div>
+            <div id="obsList" class="obs-list">
+              <div class="empty-state">Choose an observation type above. Items come from the Excel build (quality/escalation/DKB raw sheets).</div>
+            </div>
+          </div>
+
+          <div class="panel admin-only-panel" id="obsCoveragePanel">
+            <div class="panel-head"><h3 class="panel-title">Observation coverage (Admin/TL)</h3></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Agent / TL</th><th>Type</th><th>Items</th><th>Observed</th><th>Pending</th><th>Action</th></tr></thead>
+                <tbody id="obsCoverageBody"><tr><td colspan="6" class="empty-cell">Coverage appears when data is loaded.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== REQUIREMENT (Agent) ========== -->
+        <div id="view-requirements" class="view">
+          <div class="page-head">
+            <div>
+              <div class="page-kicker">Agent Request</div>
+              <h2 class="page-title">Requirement</h2>
+              <p class="page-sub">Roster requirement and Lag/Adherence adjustment forms.</p>
+            </div>
+          </div>
+
+          <div class="req-tile-grid">
+            <button class="req-tile" id="tileRoster">
+              <div class="req-tile-icon">🗓️</div>
+              <div class="req-tile-title">আগামীকালের রোস্টার রিকোয়ারমেন্ট</div>
+              <div class="req-tile-sub">তোমার আগামীকাল রোস্টার রিকোয়ারমেন্ট সাবমিট করো</div>
+            </button>
+            <button class="req-tile" id="tileAdjustment">
+              <div class="req-tile-icon">⏱️</div>
+              <div class="req-tile-title">Lag &amp; Adherence Adjustment</div>
+              <div class="req-tile-sub">Login/Logout/Lag adjustment request submit করুন</div>
+            </button>
+          </div>
+
+          <!-- Roster form -->
+          <div class="panel req-panel" id="rosterPanel" style="display:none;">
+            <div class="panel-head">
+              <h3 class="panel-title">আগামীকালের রোস্টার রিকোয়ারমেন্ট</h3>
+              <button class="btn-soft btn-sm" id="closeRosterPanel">Close</button>
+            </div>
+            <p class="panel-subtext">তোমার আগামীকাল রোস্টার রিকোয়ারমেন্ট সাবমিট করো। একদিনে একবার (আবার সাবমিট করলে আপডেট হবে)।</p>
+            <form id="rosterForm" class="form-grid">
+              <label class="field"><span class="field-label">For Date (tomorrow)</span><input class="field-input" id="rosterForDate" type="date" /></label>
+              <label class="field"><span class="field-label">Roster / Shift</span>
+                <select class="field-input" id="rosterShift" required></select>
+              </label>
+              <div class="form-actions full">
+                <button type="submit" class="btn-primary">Submit Roster Requirement</button>
+                <span class="form-hint" id="rosterFormHint"></span>
+              </div>
+            </form>
+            <div class="subsection">
+              <h4 class="subsection-title">My roster submission history</h4>
+              <div class="table-wrap">
+                <table class="data-table"><thead><tr><th>For Date</th><th>Shift</th><th>Submitted At</th><th>Status</th></tr></thead>
+                <tbody id="rosterHistoryBody"><tr><td colspan="4" class="empty-cell">No submissions yet.</td></tr></tbody></table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Adjustment form -->
+          <div class="panel req-panel" id="adjustmentPanel" style="display:none;">
+            <div class="panel-head">
+              <h3 class="panel-title">Lag &amp; Adherence Adjustment</h3>
+              <button class="btn-soft btn-sm" id="closeAdjustmentPanel">Close</button>
+            </div>
+            <form id="adjustmentForm" class="form-grid">
+              <label class="field"><span class="field-label">Date</span>
+                <select class="field-input" id="adjDate" required>
+                  <option value="today">Today</option>
+                  <option value="today-1">Today-1</option>
+                  <option value="today-2">Today-2</option>
+                </select>
+              </label>
+              <label class="field"><span class="field-label">Employee ID</span><input class="field-input" id="adjEid" type="text" readonly /></label>
+              <label class="field"><span class="field-label">Name</span><input class="field-input" id="adjName" type="text" readonly /></label>
+              <label class="field"><span class="field-label">Which shift you did</span><input class="field-input" id="adjShift" type="text" placeholder="Prefilled from data / manual" /></label>
+              <label class="field full"><span class="field-label">What kind of Adjustment you Needed</span>
+                <select class="field-input" id="adjType" required>
+                  <option value="">Select type</option>
+                  <option value="Only Login Adjustment">Only Login Adjustment</option>
+                  <option value="Only Logout Adjustment">Only Logout Adjustment</option>
+                  <option value="Only Lag Adjustment">Only Lag Adjustment</option>
+                  <option value="Login Adherence + Lag Adjustment">Login Adherence + Lag Adjustment</option>
+                  <option value="Logout Adjustment + Lag Adjustment">Logout Adjustment + Lag Adjustment</option>
+                </select>
+              </label>
+              <label class="field"><span class="field-label">Punch In</span><input class="field-input" id="adjPunchIn" type="time" /></label>
+              <label class="field"><span class="field-label">Login</span><input class="field-input" id="adjLogin" type="time" /></label>
+              <label class="field"><span class="field-label">Punch Out</span><input class="field-input" id="adjPunchOut" type="time" /></label>
+              <label class="field"><span class="field-label">Logout</span><input class="field-input" id="adjLogout" type="time" /></label>
+              <label class="field"><span class="field-label">কতটুকু এডজাস্টমেন্ট লাগবে / How much adjustment needed (minutes)</span><input class="field-input" id="adjMinutes" type="number" min="0" step="1" placeholder="Auto-calculated" /></label>
+              <label class="field"><span class="field-label">কোন টাইম থেকে কোন টাইম পর্যন্ত এডজাস্টমেন্ট লাগবে / From which time to which time adjustment needed</span><input class="field-input" id="adjFromTo" type="text" placeholder="e.g. 09:00 - 09:30" /></label>
+              <label class="field"><span class="field-label">Floor Supervisor</span>
+                <select class="field-input" id="adjSupervisor" required><option value="">Select supervisor</option></select>
+              </label>
+              <div class="form-actions full">
+                <button type="submit" class="btn-primary">Submit Adjustment</button>
+                <span class="form-hint" id="adjustmentFormHint"></span>
+              </div>
+            </form>
+            <div class="subsection">
+              <h4 class="subsection-title">My recent submissions</h4>
+              <div class="table-wrap">
+                <table class="data-table"><thead><tr><th>Date</th><th>Type</th><th>Minutes</th><th>From-To</th><th>Supervisor</th><th>Submitted</th></tr></thead>
+                <tbody id="adjHistoryBody"><tr><td colspan="6" class="empty-cell">No submissions yet.</td></tr></tbody></table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== REQUESTS (Admin/TL) ========== -->
+        <div id="view-requests" class="view">
+          <div class="page-head">
+            <div>
+              <div class="page-kicker">Admin / TL</div>
+              <h2 class="page-title">Requests</h2>
+              <p class="page-sub">Roster requirements and adjustment forms from agents.</p>
+            </div>
+          </div>
+
+          <div class="tab-bar">
+            <button class="tab-btn active" data-tab="tabRosterReq">Roster Requirements</button>
+            <button class="tab-btn" data-tab="tabAdjReq">Adjustment Forms</button>
+          </div>
+
+          <div class="tab-panel active" id="tabRosterReq">
+            <div class="panel">
+              <div class="panel-head">
+                <h3 class="panel-title">Roster Requirements (by date)</h3>
+                <div class="panel-head-right">
+                  <input type="date" class="field-input inline-date" id="reqRosterDate" />
+                  <button class="btn-soft btn-sm" id="exportRosterReqBtn">Export CSV</button>
+                </div>
+              </div>
+              <div class="summary-row" id="rosterReqSummary"></div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Agent</th><th>EID</th><th>TL</th><th>Shift</th><th>Submitted At</th></tr></thead>
+                  <tbody id="rosterReqBody"><tr><td colspan="5" class="empty-cell">No roster submissions found.</td></tr></tbody>
+                </table>
+              </div>
+              <div class="subsection">
+                <h4 class="subsection-title">Who has not submitted (selected date)</h4>
+                <div id="rosterMissingList" class="missing-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tabAdjReq">
+            <div class="panel">
+              <div class="panel-head">
+                <h3 class="panel-title">Adjustment Forms</h3>
+                <div class="panel-head-right">
+                  <select id="adjFilterDate" class="topbar-select"><option value="all">All dates</option><option value="today">Today</option><option value="today-1">Today-1</option><option value="today-2">Today-2</option></select>
+                  <select id="adjFilterSupervisor" class="topbar-select"><option value="all">All supervisors</option></select>
+                  <select id="adjFilterTL" class="topbar-select"><option value="all">All TLs</option></select>
+                  <select id="adjFilterAgent" class="topbar-select"><option value="all">All Agents</option></select>
+                  <button class="btn-soft btn-sm" id="exportAdjBtn">Export CSV</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Date</th><th>Agent</th><th>TL</th><th>Type</th><th>Shift</th><th>Punch In</th><th>Login</th><th>Punch Out</th><th>Logout</th><th>Minutes</th><th>From-To</th><th>Supervisor</th></tr></thead>
+                  <tbody id="adjReqBody"><tr><td colspan="12" class="empty-cell">No adjustment submissions found.</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== ADMIN / SETTINGS (backend connection) ========== -->
+        <div id="view-settings" class="view">
+          <div class="page-head">
+            <div>
+              <div class="page-kicker">Admin</div>
+              <h2 class="page-title">Settings &amp; Connection</h2>
+              <p class="page-sub">Backend (Google Apps Script) connection and local settings.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3 class="panel-title">Google Apps Script Backend</h3></div>
+            <div class="form-grid">
+              <label class="field full"><span class="field-label">Backend URL (ends with /exec)</span><input class="field-input" id="settingBackendUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" /></label>
+              <label class="field"><span class="field-label">Admin Key (kept in this browser only)</span><input class="field-input" id="settingAdminKey" type="password" placeholder="ADMIN_KEY" /></label>
+              <div class="form-actions full">
+                <button class="btn-primary" id="saveSettingsBtn" type="button">Save settings</button>
+                <button class="btn-soft" id="testConnectionBtn" type="button">Test connection</button>
+                <span class="form-hint" id="settingsHint"></span>
+              </div>
+            </div>
+            <div class="notice-box" id="connectionStatusBox">
+              <strong>Status:</strong> <span id="connectionStatusText">Not tested.</span>
+            </div>
+            <p class="panel-subtext muted">Note: If you see "Failed to fetch", deploy the Apps Script as a Web App with access "Anyone" and use the URL ending with <code>/exec</code>. "Unknown kind" means deploy a new version of Code.gs.</p>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- Mobile bottom nav -->
+      <nav class="bottom-nav" id="bottomNav" aria-label="Mobile navigation">
+        <!-- injected by JS -->
+      </nav>
+    </div>
+  </div>
+
+  <!-- Update Data Modal (Admin) -->
+  <div class="modal" id="updateModal" aria-hidden="true">
+    <div class="modal-backdrop" id="updateModalBackdrop"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="updateModalTitle">
+      <div class="modal-head">
+        <h3 id="updateModalTitle">Update Data (Excel → Portal)</h3>
+        <button class="icon-btn" id="updateModalClose" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-sub">Upload the same kind of Excel workbook. The browser will decrypt, parse, build shards, and publish to GitHub (one commit). Nothing is uploaded to any other server.</p>
+        <div class="form-grid">
+          <label class="field full"><span class="field-label">Excel file (.xlsx)</span><input class="field-input" id="updateExcelFile" type="file" accept=".xlsx,.xlsm,.xlsb" /></label>
+          <label class="field"><span class="field-label">Excel password</span><input class="field-input" id="updateExcelPassword" type="password" placeholder="Password" /></label>
+          <label class="field"><span class="field-label">GitHub token (first time only, stored encrypted on this device)</span><input class="field-input" id="updateGithubToken" type="password" placeholder="ghp_..." /></label>
+          <label class="field"><span class="field-label">GitHub owner</span><input class="field-input" id="updateGhOwner" type="text" placeholder="owner" /></label>
+          <label class="field"><span class="field-label">GitHub repo</span><input class="field-input" id="updateGhRepo" type="text" placeholder="repo" /></label>
+          <label class="field"><span class="field-label">Branch</span><input class="field-input" id="updateGhBranch" type="text" value="main" /></label>
+        </div>
+        <div class="form-actions">
+          <button class="btn-primary" id="runUpdateBtn" type="button">Update everything</button>
+          <button class="btn-soft" id="clearUpdateBtn" type="button">Clear inputs</button>
+        </div>
+        <div class="progress-wrap" id="updateProgressWrap" style="display:none;">
+          <div class="progress-bar"><div class="progress-fill" id="updateProgressFill"></div></div>
+          <div class="progress-text" id="updateProgressText">Starting...</div>
+        </div>
+        <pre class="log-box" id="updateLog"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic confirm/info modal -->
+  <div class="modal" id="infoModal" aria-hidden="true">
+    <div class="modal-backdrop" id="infoModalBackdrop"></div>
+    <div class="modal-card modal-card-sm" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="infoModalTitle">Info</h3>
+        <button class="icon-btn" id="infoModalClose" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="modal-body" id="infoModalBody"></div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="fx.js"></script>
+  <script src="login-anim.js"></script>
+  <script src="forms.js"></script>
+  <script src="updater.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
